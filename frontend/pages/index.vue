@@ -22,29 +22,40 @@
 
 <script setup lang="ts">
 const config = useRuntimeConfig();
-const apiUrl = config.public.apiUrl;
-
+const apiUrl = config.public.apiUrl as string;
 
 const title = ref('');
 const todos = ref<any[]>([]);
 
 
 async function load() {
-const { data } = await useFetch(`${apiUrl}/todos`);
-todos.value = data.value || [];
+  try {
+    // GET directo al backend
+    todos.value = await $fetch(`${apiUrl}/todos`);
+  } catch (err) {
+    console.error('Error cargando todos:', err);
+    todos.value = [];
+  }
 }
 
-
 async function createTodo() {
-await $fetch(`${apiUrl}/todos`, { method: 'POST', body: { title: title.value } });
-title.value = '';
-await load();
+  const text = title.value.trim();
+  if (!text) return;
+
+  // OJO: usa el campo que tu API espera: title o text
+  await $fetch(`${apiUrl}/todos`, {
+    method: 'POST',
+    body: { title: text } // si tu API espera "text", cámbialo por { text }
+  });
+
+  title.value = '';
+  await load();
 }
 
 
 async function remove(id: string) {
-await $fetch(`${apiUrl}/todos/${id}`, { method: 'DELETE' });
-await load();
+  await $fetch(`${apiUrl}/todos/${id}`, { method: 'DELETE' });
+  await load();
 }
 
 
