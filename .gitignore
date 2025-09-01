@@ -1,0 +1,23 @@
+# Dependencias
+**/node_modules/
+
+# Nuxt/Nitro
+**/.nuxt/
+**/.output/
+
+# Builds / coverage
+dist/
+coverage/
+
+# Variables de entorno
+.env
+**/.env
+.env.*
+
+# Vercel
+.vercel/
+
+# Sistema / IDE (opcional)
+.DS_Store
+Thumbs.db
+.vscode/
