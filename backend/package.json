@@ -1,0 +1,16 @@
+{
+"name": "devops-demo-backend",
+"version": "0.1.0",
+"type": "module",
+"scripts": {
+"start": "node src/index.js",
+"dev": "node src/index.js",
+"test": "node test/smoke.js"
+},
+"dependencies": {
+"cors": "^2.8.5",
+"express": "^4.19.2",
+"mongoose": "^8.5.0",
+"morgan": "^1.10.0"
+}
+}
